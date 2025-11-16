@@ -65,5 +65,6 @@ def serve_dashboard():
     return jsonify({'error': 'No dashboard available. Please upload a file first.'}), 404
 
 if __name__ == '__main__':
-    print("Starting server at http://0.0.0.0:5000 ...")
-    app.run(host="0.0.0.0", port=5000, debug=False)
+    port = int(os.environ.get('PORT', 5000))
+    print(f"Starting server at http://0.0.0.0:{port} ...")
+    app.run(host="0.0.0.0", port=port, debug=False)
